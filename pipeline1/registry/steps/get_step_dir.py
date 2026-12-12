@@ -3,7 +3,7 @@ from pipeline1.lib.logging import log
 
 
 def get_step_dir(project_id: str, p1_path: str) -> str:
-    if project_id == 'p1':
+    if project_id == 'core':
         return p1_path
 
     step_dir = Path(p1_path) / 'steps'

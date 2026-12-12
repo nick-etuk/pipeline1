@@ -1,3 +1,5 @@
+from pipeline1.registry.get_project_registry import get_project_registry
+from pipeline1.registry.get_step_registry import get_step_registry
 from pipeline1.registry.remote_projects.fetch_remote_projects import fetch_remote_projects
 from pipeline1.cli.context_cli import get_context_cli, set_context_cli
 from pipeline1.cli.set_default_step import set_default_step
@@ -22,23 +24,25 @@ def cli_command(args: list[str]):
     if command == 'set':
         set_context_cli(command_args)
         return
-        
-    project_registry, step_registry = get_registries()
 
-    if command == 'scan':
-        fetch_remote_projects()
-        scan_all_steps_overload(project_registry)
-        return
-    
     if command == "list":
         list_steps()
         return 
+            
+    if command == 'scan':
+        fetch_remote_projects()
+        project_registry = get_project_registry()
+        scan_all_steps_overload(project_registry)
+        return
     
     if command == 'init':
         add_project(command_args[0] if command_args else '')
+        project_registry = get_project_registry()
         scan_all_steps_overload(project_registry)
         return
-        
+
+    project_registry, step_registry = get_registries()
+
     step_ids = [step['stepId'] for step in step_registry]
     matching_step_id = permissive_match(command, step_ids)
 

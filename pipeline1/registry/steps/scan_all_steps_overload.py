@@ -45,7 +45,7 @@ def scan_all_steps_overload(project_registry: list[dict]) -> None:
             combined_step_registry.extend(steps_without_config)
 
     
-    built_in_steps = scan_steps_with_config('p1', config['script_root'])
+    built_in_steps = scan_steps_with_config('core', config['script_root'])
     if built_in_steps:
         log.info(f"Found {len(built_in_steps)} built-in steps")
         combined_step_registry.extend(built_in_steps)
