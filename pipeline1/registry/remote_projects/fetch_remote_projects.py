@@ -4,7 +4,7 @@ from pipeline1.registry.remote_projects.configure_builtin_remotes import configu
 from pipeline1.lib.config import config
 from pipeline1.lib.logging import log
 from pipeline1.registry.add_project.add_project import add_project_registry_entry
-from pipeline1.registry.steps.scan_project_steps import project_sort_order
+from pipeline1.registry.steps.scan_steps_with_config import project_sort_order
 from pipeline1.run_step.invoke_commands import invoke_commands
 from pipeline1.registry.add_project.list_projects import list_projects
 

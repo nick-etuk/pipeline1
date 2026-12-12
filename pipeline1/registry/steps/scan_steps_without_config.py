@@ -1,25 +1,28 @@
+import os
+
+from pipeline1.lib.config import config
 from pipeline1.lib.logging import log
-from pipeline1.registry.steps.scan_project_steps import project_sort_order, get_step_title
+from pipeline1.registry.steps.get_step_dir import get_step_dir
+from pipeline1.registry.steps.scan_steps_with_config import project_sort_order, get_step_title
 from pathlib import Path
 from typing import Any, Optional
 
 
 def scan_steps_without_config(project_id: str, project_path: str, existing_steps: list[dict[str, Any]]) -> Optional[list[dict[str, Any]]]:
-    step_dir = Path(project_path) / 'p1' / 'steps'
-    if not step_dir.exists() or not step_dir.is_dir():
-        # step_dir = Path(project_path) / 'steps'
-        step_dir = Path(project_path)
-        if not step_dir.exists() or not step_dir.is_dir():
-            log.warn(f"Warning: scan_steps_without_config - project path not found: {step_dir}")
-            return None
 
-    if step_dir == Path('conf/project_template'):
+    step_dir = get_step_dir(project_id, project_path)
+    if not step_dir:
+        # return []
+        return None
+
+    step_dir = Path(step_dir)
+    if step_dir == Path(os.path.join(config['script_root'], 'conf/project_template')):
         log.debug(f"Skipping project template steps in {step_dir}")
         return None
     
     new_steps: list[dict[str, Any]] = []
     included_extensions = ['.sh', '.ps1', '.py']
-    for step_file in step_dir.rglob('*'):
+    for step_file in Path(step_dir).rglob('*'):
         if step_file.suffix not in included_extensions:
             continue
         if '__test' in str(step_file):
