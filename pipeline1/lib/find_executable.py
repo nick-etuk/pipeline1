@@ -62,12 +62,11 @@ def search_for_exe(filename: str, expected_directory: str) -> str | None:
     for path in likely_paths:
         log.info(f"Searching likely path {path} for {filename} in find-executable.ps1 ...")
         # $Result = Get-Childitem -Path $Path -Include $FileName -File -Recurse -ErrorAction SilentlyContinue | Select-Object FullName
-        result = scan_sub_directories(path)
         already_searched.add(path)
-        if result: 
+        for result in scan_sub_directories(path):
             log.debug(f"{filename} found in likely path {path}")
-            correct_directory = check_directory(result.name, path, expected_directory)
-            if correct_directory: 
+            correct_directory = check_directory(result.name, str(result.parent), expected_directory)
+            if correct_directory:
                 return correct_directory
 
     # Search the directories in the PATH environment variable for the executable
@@ -77,22 +76,20 @@ def search_for_exe(filename: str, expected_directory: str) -> str | None:
         if path in already_searched:
             continue
         log.info(f"Searching env:Path {path} for {filename} in find-executable.ps1 ...")
-        result = scan_sub_directories(path)
         already_searched.add(path)
-        if result: 
+        for result in scan_sub_directories(path): 
             log.debug(f"{filename} found in environment path {path}")
             correct_directory = check_directory(result.name, path_str, expected_directory)
             if correct_directory: 
                 return correct_directory
 
     log.info(f"Searching C drive for {filename}...")
-    result = scan_sub_directories(Path('C://'))
     already_searched.add(Path("C:/"))
-    if result:
+    for result in scan_sub_directories(Path('C://')):
         parent_dir = Path(result.name).parent
         log.debug(f"{filename} found on C drive in {parent_dir}")
         correct_directory = check_directory(result.name, parent_dir.name, expected_directory)
-        if (correct_directory): 
+        if correct_directory: 
             return correct_directory
 
     return None

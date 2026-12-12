@@ -4,7 +4,7 @@ import pathlib
 import json
 from pipeline1.registry.add_project.detect_python import detect_python_project, extract_description_python
 from pipeline1.registry.add_project.list_projects import list_projects
-from pipeline1.registry.steps.scan_project_steps import project_sort_order
+from pipeline1.registry.steps.scan_steps_with_config import project_sort_order
 from pipeline1.registry.write_registry import write_registry
 from pipeline1.lib.logging import log
 from pipeline1.lib.context import get_context

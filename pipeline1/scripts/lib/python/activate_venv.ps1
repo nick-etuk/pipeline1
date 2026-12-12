@@ -1,12 +1,12 @@
 function activate_venv($project_id) {
-    if ($project_id -ne "p1") {
-        WriteWarn "activate_venv not yet implemented for projects other than p1."
-        return
-    }
+    # if ($project_id -ne "p1") {
+    #     WriteWarn "activate_venv not yet implemented for projects other than p1."
+    #     return
+    # }
 
     if ($env:VIRTUAL_ENV) {
         if ($env:VIRTUAL_ENV -like "*$project_id*") {
-            # WriteInfo "Virtual environment for $project_id is already active."
+            WriteInfo "Virtual environment for $project_id is already active."
             return
         }
 

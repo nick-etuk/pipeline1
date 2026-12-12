@@ -1,7 +1,11 @@
 import json
+import os
+
+from pipeline1.lib.config import config
 from typing import Any, Optional
 from pathlib import Path
 from pipeline1.lib.logging import log
+from pipeline1.registry.steps.get_step_dir import get_step_dir
 
 
 def project_sort_order(project_id: str) -> float:
@@ -14,20 +18,20 @@ def project_sort_order(project_id: str) -> float:
 def get_step_title(step_id: str) -> str:
     return step_id.replace('_', ' ').capitalize()
 
-def scan_project_steps(project_id: str, project_path: str) -> Optional[list[dict[str, Any]]]:
-    # todo: find steps without config files, prevent duplicate step_ids across all projects
-    # step_dir = Path(project_path) / 'p1' / 'steps'
-    step_dir = Path(project_path)
-    if not step_dir.exists() or not step_dir.is_dir():
-        log.warn(f"scan_project_steps: project path not found: {step_dir}")
+def scan_steps_with_config(project_id: str, p1_path: str) -> Optional[list[dict[str, Any]]]:
+    # todo: prevent duplicate step_ids across all projects
+    
+    step_dir = get_step_dir(project_id, p1_path)
+    if not step_dir:
+        # return []
         return None
 
-    if step_dir == Path('conf/project_template'):
-        log.debug(f"Skipping project template steps in {step_dir}")
+    if step_dir == Path(os.path.join(config['script_root'], 'conf/project_template')):
+        log.info(f"Skipping project template steps in {step_dir}")
         return None
     
     step_registry: list[dict[str, Any]] = []
-    for step_config_file in step_dir.rglob('*.json'):
+    for step_config_file in Path(step_dir).rglob('*.json'):
         if any(part in ['lib','shared'] for part in step_config_file.parts[:-1]):
             continue
         

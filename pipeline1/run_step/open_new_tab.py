@@ -8,7 +8,12 @@ def open_new_tab():
     my_env = os.environ.copy()
 
     if config['my_os'] == 'win':
-        subprocess.run(['wt.exe', '-w', '0','new-tab', 'pwsh', '-NoExit'], env=my_env,check=False)
+        if 'VIRTUAL_ENV' in my_env:
+            subprocess.run(['wt.exe', '-w', '0', 'new-tab', '-d', '.', 'pwsh', '-NoExit', '-Command', ". '$env:VIRTUAL_ENV\\Scripts\\Activate.ps1'"], env=my_env, check=False)
+        else:
+            log.warn("$env:VIRTUAL_ENV not set. Not activating virtual environment.")
+            # subprocess.run(['wt.exe', '-w', '0','new-tab', 'pwsh', '-NoExit'], env=my_env,check=False)
+            subprocess.run(['wt.exe', '-w', '0', 'new-tab', '-d', '.', 'pwsh', '-NoExit'], env=my_env, check=False)
         return
     
     if config['vm'] == 'wsl':
