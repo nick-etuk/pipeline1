@@ -11,7 +11,9 @@ $ErrorActionPreference = "Stop"
 
 . $PSScriptRoot\init.ps1
 
-write-output "run_step_script.ps1 running $script_file with args: $step_args"
+write-output "=>run_script.ps1."
+write-output "script file: $script_file args: $step_args"
+write-output "args: $step_args"
 . $script_file -Arguments $step_args
 
 

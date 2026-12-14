@@ -41,12 +41,16 @@ def invoke_step(step: dict[str, Any], args: list[str]) -> bool:
         print(f"Step {step_id} exited with code {return_code}. Output:")
         print(process.stdout)
         return return_code == 0
-    log.debug(f"invoke_step: step_id: {step_id}, step_file_no_extension: {step_file_no_extension}, args: {args} my_os: {config['my_os']}")
+
     if config['my_os'] == 'win':
+        log.debug(f"=>invoke_step: step_id: {step_id}, step_file_no_extension: {step_file_no_extension}, args: {args} my_os: {config['my_os']}")
         startup_script = os.path.join(config['script_root'], 'run_script.ps1')
         step_script = f"{step_file_no_extension}.ps1"
-        log.debug(f"running sub process pwsh {startup_script} {step_script} {' '.join(args)}")
         if os.path.exists(step_script):
+            log.debug(f"Invoke_step running {step['baseFilename']}")
+            log.debug(f"Startup script: {startup_script}")
+            log.debug(f"Step script: {step_script}")
+            log.debug(f"Args: {' '.join(args)}")
             process = subprocess.run(['pwsh', '-ExecutionPolicy', 'Unrestricted', '-File', startup_script, step_script, *args], capture_output=True, text=True, check=False)
             return_code = process.returncode
             if return_code != 0:
