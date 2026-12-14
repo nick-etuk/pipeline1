@@ -8,7 +8,7 @@ pip_install() {
     project_id="$1"
     project_root=$(get_project_path "$project_id")
 
-    if [ "$project_id" = "p1" ]; then
+    if [ "$project_id" = "core" ]; then
         package_name="pipeline1"
     else
         package_name="$project_id"

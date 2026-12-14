@@ -1,5 +1,5 @@
 function activate_venv($project_id) {
-    # if ($project_id -ne "p1") {
+    # if ($project_id -ne "core") {
     #     WriteWarn "activate_venv not yet implemented for projects other than p1."
     #     return
     # }

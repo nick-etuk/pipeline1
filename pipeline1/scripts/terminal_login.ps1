@@ -75,9 +75,9 @@ if ($queue_length -gt 0) {
 	}
 	
     switch_python_version
-    create_venv 'p1'
-    activate_venv 'p1'
-    pip_install 'p1'
+    create_venv 'core'
+    activate_venv 'core'
+    pip_install 'core'
 
     python "$P1_ROOT_WIN/pipeline1/p1.py" $Command $Arguments
 }

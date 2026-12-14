@@ -98,7 +98,7 @@ class TestGetRegistriesCombined(unittest.TestCase):
         # Provide different CSV contents based on filename
         project_csv = (
             'projectId,sortOrder,name\n'
-            'p1,1,Project 1\n'
+            'core,1,Project 1\n'
         )
         activity_csv = (
             'activityId,sortOrder,path\n'
@@ -122,7 +122,7 @@ class TestGetRegistriesCombined(unittest.TestCase):
         project_list, step_list = get_registries()
         self.assertEqual(len(project_list), 1)
         self.assertEqual(len(step_list), 1)
-        self.assertEqual(project_list[0]['projectId'], 'p1')
+        self.assertEqual(project_list[0]['projectId'], 'core')
         self.assertEqual(step_list[0]['stepId'], 's1')
 
 
